@@ -1,10 +1,10 @@
 html {
-  font-size: 14px;
+  font-size: 16px;
 }
 
 @media (min-width: 768px) {
   html {
-    font-size: 16px;
+    font-size: 18px;
   }
 }
 
@@ -19,6 +19,20 @@ html {
 
 body {
   margin-bottom: 60px;
+  background-color: #121212;
+  color: #e0e0e0;
+}
+
+/* Movie Card Styling */
+.movie-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+}
+
+.movie-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 16px rgba(255, 193, 7, 0.2);
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {

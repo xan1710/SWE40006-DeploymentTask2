@@ -1,8 +1,43 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model IEnumerable<WebApplication1.Models.Movie>
+@{
+    ViewData["Title"] = "Now Showing";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="text-center mb-5">
+    <h1 class="display-4 text-warning fw-bold">Now Showing</h1>
+    <p class="lead">Book tickets for your favorite blockbusters today.</p>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @if (Model != null && Model.Any())
+    {
+        foreach (var movie in Model)
+        {
+            <div class="col">
+                <div class="card h-100 movie-card text-light">
+                    <img src="@movie.ImageUrl" class="card-img-top" alt="@movie.Title poster" style="height: 300px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title text-warning">@movie.Title</h5>
+                        <p class="card-text small">@movie.Description</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <span class="badge bg-secondary">@movie.Genre</span>
+                            <span class="text-muted"><i class="bi bi-clock"></i> @movie.DurationMinutes min</span>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-top-0 p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0 text-success">@movie.TicketPrice.ToString("C")</h5>
+                            <button class="btn btn-warning">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12 text-center text-muted">
+            <p>No movies are currently showing. Check back later!</p>
+        </div>
+    }
 </div>
