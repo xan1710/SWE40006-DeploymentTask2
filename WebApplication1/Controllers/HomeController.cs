@@ -6,8 +6,17 @@ namespace WebApplication1.Controllers
 {
     public class HomeController : Controller
     {
+        private readonly ILogger<HomeController> _logger;
+
+        public HomeController(ILogger<HomeController> logger)
+        {
+            _logger = logger;
+        }
+
         public IActionResult Index()
         {
+            _logger.LogInformation("Home page was requested.");
+
             var movies = new List<Movie>
             {
                 new Movie { Id = 1, Title = "Dune: Part Two", Genre = "Action/Sci-Fi", DurationMinutes = 166, TicketPrice = 24.00m, ImageUrl = "/images/dune-p2.jpg", Description = "Paul Atreides unites with Chani and the Fremen while on a warpath of revenge against the conspirators who destroyed his family." },
@@ -28,6 +37,8 @@ namespace WebApplication1.Controllers
 
         public IActionResult AboutUs()
         {
+            _logger.LogInformation("About Us page was requested.");
+
             return View();
         }
 

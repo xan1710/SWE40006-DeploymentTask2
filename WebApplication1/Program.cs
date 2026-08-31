@@ -43,4 +43,18 @@ app.MapControllerRoute(
 app.MapRazorPages()
    .WithStaticAssets();
 
+//Health check endpoint
+app.MapGet("/health", (ILogger<Program> logger) =>
+{
+    logger.LogInformation("Health check endpoint was requested.");
+    return Results.Ok(new { status = "Healthy", timestamp = DateTime.UtcNow });
+});
+
+//Configure logging endpoint
+app.MapGet("/config-test", (IConfiguration config) =>
+{
+    var message = config["APP_MESSAGE"] ?? "APP_MESSAGE is not configured";
+    return Results.Ok(new { message });
+});
+
 app.Run();
